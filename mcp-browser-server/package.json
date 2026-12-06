@@ -1,13 +1,17 @@
 {
   "name": "mcp-browser-server",
   "version": "1.0.0",
-  "description": "MCP server for accurate browser inspection and visual checking",
+  "description": "MCP server for accurate browser inspection and visual checking, plus accessibility-first native desktop automation via agent-desktop",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "tsx src/index.ts"
+    "dev": "tsx src/index.ts",
+    "serve:test-page": "node scripts/serve-test-page.mjs",
+    "test:browser": "node test.mjs",
+    "test:desktop": "node test-desktop.mjs",
+    "bench:desktop": "node bench-desktop.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",

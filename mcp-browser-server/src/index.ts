@@ -14,10 +14,11 @@ import { click, typeText, hover, scroll, waitForSelector, evaluate, setViewport 
 import { checkContrast, checkAllTextContrast } from './tools/contrast.js'
 import { getAccessibilityIssues } from './tools/accessibility.js'
 import { pickElement } from './tools/pick.js'
+import { desktopTools, desktopToolNames, handleDesktopTool, DESKTOP_INSTRUCTIONS } from './tools/desktop.js'
 
 const server = new Server(
   { name: 'mcp-browser-server', version: '1.0.0' },
-  { capabilities: { tools: {} } }
+  { capabilities: { tools: {} }, instructions: DESKTOP_INSTRUCTIONS }
 )
 
 // ─── Tool definitions ────────────────────────────────────────────────────────
@@ -225,6 +226,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
         },
       },
     },
+    // Native desktop apps via agent-desktop (see src/tools/desktop.ts)
+    ...desktopTools,
   ],
 }))
 
@@ -232,6 +235,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
 
 server.setRequestHandler(CallToolRequestSchema, async (req) => {
   const { name, arguments: args = {} } = req.params
+
+  if (desktopToolNames.has(name)) return handleDesktopTool(name, args)
 
   try {
     let result: string
